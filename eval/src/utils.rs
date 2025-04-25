@@ -5,7 +5,6 @@ use std::{
 };
 
 use k256::ecdsa::signature::SignerMut;
-use sp1_reth_primitives::SP1RethInput;
 
 use crate::{EvalArgs, ProgramId, ProverId};
 
@@ -55,6 +54,11 @@ pub fn get_elf(args: &EvalArgs) -> String {
     }
     if program_dir.starts_with("zk-email") {
         program_dir = "zk-email".to_string();
+        program_dir += "-";
+        program_dir += args.prover.to_string().as_str();
+    }
+    if program_dir.starts_with("zktls-verify"){
+        program_dir = "zktls".to_string();
         program_dir += "-";
         program_dir += args.prover.to_string().as_str();
     }
