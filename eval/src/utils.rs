@@ -105,7 +105,8 @@ pub fn gas_amount(program: &ProgramId) -> Option<u64> {
 /// The hashes per second are given by the block size of the hash function
 pub fn hashes_per_second(program: &ProgramId, core_compress_duration: Duration) -> Option<f64> {
     let word_size_bytes: u64 = match program {
-        ProgramId::Sha256100kb
+        ProgramId::Sha2562kb
+        | ProgramId::Sha256100kb
         | ProgramId::Sha256300kb
         | ProgramId::Sha2561mb
         | ProgramId::Sha2563mb
@@ -142,6 +143,7 @@ pub fn hash_bytes_per_second(program: &ProgramId, core_compress_duration: Durati
 /// The number of bytes we pass in as input for each program type
 pub fn hash_input_size_bytes(program: &ProgramId) -> Option<u64> {
     let num_of_bytes = match program {
+        ProgramId::Sha2562kb => 2000,
         ProgramId::Sha256100kb => 102400,
         ProgramId::Sha256300kb => 102400 * 3,
         ProgramId::Sha2561mb => 1048576,
