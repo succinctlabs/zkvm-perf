@@ -24,10 +24,10 @@ use sp1_stark::SP1ProverOpts;
 pub struct SP1Evaluator;
 
 impl SP1Evaluator {
-    pub fn eval(args: &EvalArgs) -> PerformanceReport { 
+    pub fn eval(args: &EvalArgs) -> PerformanceReport {
         // Get stdin.
         let mut stdin = SP1Stdin::new();
-        match args.program { 
+        match args.program {
             ProgramId::Loop10k => {
                 stdin.write::<usize>(&2500);
             }
@@ -171,8 +171,8 @@ impl SP1Evaluator {
             ProgramId::Groth16ProofVerify => {
                 let current_dir = std::env::current_dir().expect("Failed to get current working directory");
 
-                let elf_path = 
-                    current_dir.join("programs/fibonacci/target/riscv32im-succinct-zkvm-elf/release/fibonacci"); 
+                let elf_path =
+                    current_dir.join("programs/fibonacci/target/riscv32im-succinct-zkvm-elf/release/fibonacci");
 
                 let elf = fs::read(elf_path).unwrap();
 
@@ -182,7 +182,7 @@ impl SP1Evaluator {
                 let client = sp1_sdk::ProverClient::builder().cpu().build();
                 let (pk, vk) = client.setup(&elf);
                 let proof = client.prove(&pk, &input).groth16().run().unwrap();
-                
+
                 stdin.write_vec(proof.bytes());
                 stdin.write_vec(proof.public_values.to_vec());
                 stdin.write(&vk.bytes32());
@@ -224,7 +224,7 @@ impl SP1Evaluator {
             fs::write("program.bin", &elf).unwrap();
             std::process::Command::new("aws")
                 .args(&[
-                    "s3", 
+                    "s3",
                     "cp",
                     &format!("program.bin"),
                     &format!("s3://sp1-testing-suite/v4/{}/program.bin", args.program.to_string())
@@ -234,8 +234,8 @@ impl SP1Evaluator {
             std::process::exit(0);
         }
 
-        // Get the elf. 
-        let cycles = get_cycles(&elf, &stdin); 
+        // Get the elf.
+        let cycles = get_cycles(&elf, &stdin);
         println!("cycles: {}", cycles);
 
         let prover = SP1Prover::<CpuProverComponents>::new();
@@ -259,7 +259,7 @@ impl SP1Evaluator {
 
         // Execute the program.
         let context = SP1Context::default();
-        let ((pv, _), execution_duration) =
+        let ((pv, _, _), execution_duration) =
             time_operation(|| prover.execute(&elf, &stdin, context.clone()).unwrap());
 
         // Setup the prover opionts.
@@ -303,15 +303,15 @@ impl SP1Evaluator {
         let mut wrap_prove_duration = time::Duration::from_secs(0);
         let mut wrap_verify_duration = time::Duration::from_secs(0);
         let mut groth16_prove_duration = time::Duration::from_secs(0);
-        if args.groth16 { 
+        if args.groth16 {
             #[cfg(not(feature = "cuda"))]
             let (shrink_proof, tmp_shrink_prove_duration) =
                 time_operation(|| prover.shrink(compress_proof.clone(), opts).unwrap());
-    
+
             #[cfg(feature = "cuda")]
             let (shrink_proof, tmp_shrink_prove_duration) =
                 time_operation(|| server.shrink(compress_proof.clone()).unwrap());
-    
+
             shrink_prove_duration = tmp_shrink_prove_duration;
             let shrink_bytes = bincode::serialize(&shrink_proof).unwrap();
             prover.verify_shrink(&shrink_proof, &vk).expect("Proof verification failed");
@@ -343,8 +343,8 @@ impl SP1Evaluator {
             prover
                 .verify_groth16_bn254(&groth16_proof, &vk, &pv, &artifacts_dir)
                 .expect("Proof verification failed");
-        } 
- 
+        }
+
         let plonk_prove_duration = time::Duration::from_secs(0);
         if args.plonk {
             todo!()
@@ -382,11 +382,11 @@ impl SP1Evaluator {
             hashes_per_second: hashes_per_second(&args.program, prove_duration),
             hash_bytes_per_second: hash_bytes_per_second(&args.program, prove_duration),
         };
-        
+
         if std::env::var("SP1_PRINT").is_ok() {
             println!("{:#?}", report);
         }
-        
+
         report
     }
 }

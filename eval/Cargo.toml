@@ -18,12 +18,12 @@ serde_json = "1.0"
 chrono = "0.4.38"
 
 # sp1
-sp1-prover = { version = "4.0.0-rc.10", features = ["native-gnark"] }
-sp1-core-executor = { version = "4.0.0-rc.10", features = ["profiling"] }
-sp1-core-machine = { version = "4.0.0-rc.10" }
-sp1-cuda = { version = "4.0.0-rc.10", optional = true }
-sp1-stark = { version = "4.0.0-rc.10" }
-sp1-sdk = { version = "4.0.0-rc.10", features = ["native-gnark"] }
+sp1-prover = { version = "5.2", features = ["native-gnark"] }
+sp1-core-executor = { version = "5.2", features = ["profiling"] }
+sp1-core-machine = { version = "5.2" }
+sp1-cuda = { version = "5.2", optional = true }
+sp1-stark = { version = "5.2" }
+sp1-sdk = { version = "5.2", features = ["native-gnark"] }
 
 # sp1-prover = { path = "../../sp1/crates/prover", features = ["native-gnark"] }
 # sp1-core-executor = { path = "../../sp1/crates/core/executor" }
@@ -39,8 +39,6 @@ risc0-zkvm = { version = "=1.2.1", default-features = false, features = [
 ], optional = true }
 risc0-groth16 = { version = "=1.2.1", optional = true }
 
-# sp1-reth
-sp1-reth-primitives = { git = "https://github.com/succinctlabs/sp1-reth.git", branch = "john/update-for-v1" }
 ed25519-dalek = { version = "2.1.1", features = ["digest", "rand_core", "serde", "signature"] }
 k256 = { version = "=0.13.3", features = ["serde"] }
 rand = "0.8.5"

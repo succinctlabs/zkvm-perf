@@ -5,7 +5,6 @@ use std::{
 };
 
 use k256::ecdsa::signature::SignerMut;
-use sp1_reth_primitives::SP1RethInput;
 
 use crate::{EvalArgs, ProgramId, ProverId};
 
@@ -123,7 +122,7 @@ pub fn hashes_per_second(program: &ProgramId, core_compress_duration: Duration) 
     let hashes_total = num_of_bytes / word_size_bytes;
 
     let duration = core_compress_duration.as_secs_f64();
-    
+
     Some(hashes_total as f64 / duration)
 }
 
