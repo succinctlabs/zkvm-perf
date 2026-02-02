@@ -19,7 +19,7 @@ use sp1_sdk::Prover;
 use serde::{Deserialize, Serialize};
 
 #[cfg(feature = "cuda")]
-use sp1_cuda::SP1CudaProver;
+use sp1_cuda::{MoongateServer, SP1CudaProver};
 
 #[cfg(not(feature = "cuda"))]
 use sp1_stark::SP1ProverOpts;
@@ -256,7 +256,7 @@ impl SP1Evaluator {
         // }
 
         #[cfg(feature = "cuda")]
-        let server = SP1CudaProver::new().expect("Failed to initialize CUDA prover");
+        let server = SP1CudaProver::new(MoongateServer::default()).expect("Failed to initialize CUDA prover");
 
         // Setup the program.
         #[cfg(not(feature = "cuda"))]
