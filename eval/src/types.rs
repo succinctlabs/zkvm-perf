@@ -28,6 +28,7 @@ pub enum ProgramId {
     Fibonacci4b,
 
     // SHA-256.
+    Sha2562kb,
     Sha256100kb,
     Sha256300kb,
     Sha2561mb,
@@ -46,7 +47,7 @@ pub enum ProgramId {
 
     // Tendermint.
     Tendermint,
-    
+
     // RSP
     Rsp20526626,
     Rsp20526627,
@@ -58,9 +59,9 @@ pub enum ProgramId {
     Rsp20528710,
     Rsp20528711,
     Rsp20528712,
-    
+
     // Signatures
-    ECDSAVerify,    
+    ECDSAVerify,
     EDDSAVerify,
 
     Helios,
@@ -73,7 +74,7 @@ pub enum ProgramId {
 impl ProgramId {
     /// The "priority" of a program is used to sort the programs in the performance report.
     ///
-    /// The higher the priority, the more work the proof requires. 
+    /// The higher the priority, the more work the proof requires.
     pub(crate) fn priority(&self) -> usize {
         match self {
             // Loop
@@ -85,7 +86,7 @@ impl ProgramId {
             ProgramId::Loop30m => 6,
             ProgramId::Loop100m => 7,
             ProgramId::Loop300m => 8,
-            
+
             // Fibonacci
             ProgramId::Fibonacci20k => 1,
             ProgramId::Fibonacci200k => 2,
@@ -98,27 +99,28 @@ impl ProgramId {
             ProgramId::Fibonacci1b => 9,
             ProgramId::Fibonacci2b => 10,
             ProgramId::Fibonacci4b => 11,
-            
+
             // SHA-256
+            ProgramId::Sha2562kb => 0,
             ProgramId::Sha256100kb => 1,
             ProgramId::Sha256300kb => 2,
             ProgramId::Sha2561mb => 3,
             ProgramId::Sha2563mb => 4,
             ProgramId::Sha25610mb => 5,
-            
+
             // Keccak-256
             ProgramId::Keccak256100kb => 1,
             ProgramId::Keccak256300kb => 2,
             ProgramId::Keccak2561mb => 3,
             ProgramId::Keccak2563mb => 4,
             ProgramId::Keccak25610mb => 5,
-            
+
             // SSZ Withdrawals
             ProgramId::SSZWithdrawals => 1,
-            
+
             // Tendermint
             ProgramId::Tendermint => 1,
-            
+
             // RSP
             ProgramId::Rsp20526626 => 1,
             ProgramId::Rsp20526627 => 1,
@@ -130,7 +132,7 @@ impl ProgramId {
             ProgramId::Rsp20528710 => 1,
             ProgramId::Rsp20528711 => 1,
             ProgramId::Rsp20528712 => 1,
-            
+
             // Signatures
             ProgramId::ECDSAVerify => 1,
             ProgramId::EDDSAVerify => 1,
@@ -182,6 +184,7 @@ impl Display for ProgramId {
             ProgramId::Fibonacci1b => write!(f, "fibonacci-1b"),
             ProgramId::Fibonacci2b => write!(f, "fibonacci-2b"),
             ProgramId::Fibonacci4b => write!(f, "fibonacci-4b"),
+            ProgramId::Sha2562kb => write!(f, "sha256-2kb"),
             ProgramId::Sha256100kb => write!(f, "sha256-100kb"),
             ProgramId::Sha256300kb => write!(f, "sha256-300kb"),
             ProgramId::Sha2561mb => write!(f, "sha256-1mb"),
