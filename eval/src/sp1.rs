@@ -2,16 +2,19 @@ use core::time;
 use std::fs;
 
 use crate::{
-    utils::{gas_amount, get_elf, hash_bytes_per_second, hashes_per_second, rand_ecdsa_signature, rand_eddsa_signature, time_operation},
+    utils::{
+        gas_amount, get_elf, hash_bytes_per_second, hashes_per_second, rand_ecdsa_signature,
+        rand_eddsa_signature, time_operation,
+    },
     EvalArgs, PerformanceReport, ProgramId,
 };
 
-use sp1_sdk::Prover;
 use sp1_core_executor::SP1Context;
-use sp1_prover::build::try_build_groth16_bn254_artifacts_dev;
 use sp1_core_machine::io::SP1Stdin;
-use sp1_prover::{components::CpuProverComponents, utils::get_cycles, SP1Prover};
+use sp1_prover::build::try_build_groth16_bn254_artifacts_dev;
 use sp1_prover::HashableKey;
+use sp1_prover::{components::CpuProverComponents, utils::get_cycles, SP1Prover};
+use sp1_sdk::Prover;
 
 use serde::{Deserialize, Serialize};
 
@@ -85,6 +88,9 @@ impl SP1Evaluator {
             ProgramId::Fibonacci4b => {
                 stdin.write::<u32>(&300000000);
             }
+            ProgramId::Sha2562kb => {
+                stdin.write(&vec![0u8; 2000]);
+            }
             ProgramId::Sha256100kb => {
                 stdin.write(&vec![0u8; 102400]);
             }
@@ -154,25 +160,27 @@ impl SP1Evaluator {
             ProgramId::Rsp20528712 => {
                 let input = include_bytes!("../../fixtures/20528712.bin");
                 stdin.write_vec(input.to_vec());
-            },
+            }
             ProgramId::ECDSAVerify => {
                 stdin.write(&rand_ecdsa_signature());
-            },
+            }
             ProgramId::EDDSAVerify => {
                 let times: u8 = 100;
                 for _ in 0..times {
                     stdin.write(&rand_eddsa_signature());
                 }
-            },
+            }
             ProgramId::Helios => {
                 let input = include_bytes!("../../fixtures/helios/proof_inputs.cbor");
                 stdin.write_vec(input.to_vec());
-            },
+            }
             ProgramId::Groth16ProofVerify => {
-                let current_dir = std::env::current_dir().expect("Failed to get current working directory");
+                let current_dir =
+                    std::env::current_dir().expect("Failed to get current working directory");
 
-                let elf_path =
-                    current_dir.join("programs/fibonacci/target/riscv32im-succinct-zkvm-elf/release/fibonacci");
+                let elf_path = current_dir.join(
+                    "programs/fibonacci/target/riscv32im-succinct-zkvm-elf/release/fibonacci",
+                );
 
                 let elf = fs::read(elf_path).unwrap();
 
@@ -186,7 +194,7 @@ impl SP1Evaluator {
                 stdin.write_vec(proof.bytes());
                 stdin.write_vec(proof.public_values.to_vec());
                 stdin.write(&vk.bytes32());
-            },
+            }
             ProgramId::ZKEmail => {
                 #[derive(Serialize, Deserialize, Debug, Clone)]
                 #[serde(rename_all = "camelCase")]
@@ -202,7 +210,7 @@ impl SP1Evaluator {
                 let email_input = serde_json::from_slice::<EmailInputs>(EMAIL_JSON).unwrap();
 
                 stdin.write(&email_input);
-            },
+            }
             _ => {}
         }
 
@@ -216,7 +224,7 @@ impl SP1Evaluator {
                     "s3",
                     "cp",
                     &format!("stdin.bin"),
-                    &format!("s3://sp1-testing-suite/v4/{}/stdin.bin", args.program.to_string())
+                    &format!("s3://sp1-testing-suite/v4/{}/stdin.bin", args.program.to_string()),
                 ])
                 .status()
                 .expect("Failed to upload stdin.bin to S3");
@@ -227,7 +235,7 @@ impl SP1Evaluator {
                     "s3",
                     "cp",
                     &format!("program.bin"),
-                    &format!("s3://sp1-testing-suite/v4/{}/program.bin", args.program.to_string())
+                    &format!("s3://sp1-testing-suite/v4/{}/program.bin", args.program.to_string()),
                 ])
                 .status()
                 .expect("Failed to upload program.bin to S3");
